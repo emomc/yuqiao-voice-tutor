@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>语桥·常伴 语音陪练</title>
+  <meta name="description" content="慢慢说，随时停。支持打断、暂停与继续的生活场景表达陪练。">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="语桥常伴首页"><span class="brand-mark" aria-hidden="true">语</span><span><strong>语桥<span class="brand-dot"> · </span>常伴</strong><small>生活场景语音陪练</small></span></a>
+    <div class="header-note"><span class="small-dot"></span>慢慢说，随时停</div>
+  </header>
+  <main class="layout">
+    <aside class="lesson">
+      <p class="eyebrow">今天，练一点生活里的表达</p>
+      <h1>把想说的话<br>慢慢说清楚。</h1>
+      <section class="task-card" aria-labelledby="lesson-title">
+        <span class="task-icon" aria-hidden="true">菜</span>
+        <p class="caption">本次练习</p>
+        <h2 id="lesson-title">问价买菜</h2>
+        <p id="goal">问清单价、计价单位和购买数量。</p>
+        <div class="lesson-tags"><span id="role-tag">菜市场买菜</span><span id="level-tag">自己说</span></div>
+      </section>
+      <details class="settings">
+        <summary>选择练习</summary>
+        <label for="role-select">练习角色</label><select id="role-select"></select>
+        <label for="task-select">练习题目</label><select id="task-select"></select>
+        <label for="level-select">练习方式</label>
+        <select id="level-select"><option value="L1">跟着说</option><option value="L2">给点提示</option><option value="L3" selected>自己说</option><option value="L4">练习应变</option></select>
+        <p class="small">实时通话可选择题目。交互演示以“问价买菜”为例。</p>
+      </details>
+      <div class="side-note"><span aria-hidden="true">✦</span><p>您可以停顿、改口、重新说。<br>不用赶，也不用背标准答案。</p></div>
+      <p class="simulation-note">全部为模拟练习，请使用虚构资料。</p>
+    </aside>
+    <section class="practice" aria-label="语音陪练">
+      <div class="practice-top"><span id="mode-badge" class="badge">准备开始</span><span id="duration" class="duration" aria-label="通话时长">00:00</span></div>
+      <div id="status-zone" class="status-zone" data-state="idle">
+        <div class="voice-orb" aria-hidden="true"><div class="orb-inner"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p id="state-label" class="state-label">您的节奏，您来决定</p>
+        <h2 id="status-title">您好，我是小常伴。</h2>
+        <p id="status-detail">练习时，说“等一下”就暂停，准备好后说“继续”。</p>
+      </div>
+      <div class="speech-card" aria-live="polite" aria-atomic="true">
+        <span class="speaker-label"><span class="speaker-dot"></span>小常伴</span>
+        <p id="assistant-text">我们可以从一次简单的买菜对话开始。</p>
+        <span id="interrupted-label" class="interrupted" hidden>这一句已被打断</span>
+      </div>
+      <div class="start-actions" id="start-actions">
+        <button class="primary" id="start-live" disabled>开始实时陪练 <span aria-hidden="true">↗</span></button>
+        <button class="secondary" id="start-demo">先体验打断演示</button>
+      </div>
+      <p id="service-note" class="service-note">正在检查语音服务…</p>
+      <div class="call-actions" id="call-actions" hidden>
+        <button id="pause" class="pause-button"><span aria-hidden="true">Ⅱ</span> 暂停</button>
+        <button id="resume" class="primary" disabled><span aria-hidden="true">▶</span> 继续练习</button>
+        <button id="repeat" class="plain-button">再说一遍</button>
+        <button id="slower" class="plain-button">慢一点</button>
+        <button id="end" class="end-button">结束</button>
+      </div>
+      <p id="mic-note" class="mic-note" hidden></p>
+      <section class="demo-input" id="demo-input" hidden aria-label="示例发言">
+        <div class="demo-heading"><strong>试试打断我</strong><span>用按钮模拟发言，不采集声音</span></div>
+        <div class="quick-actions"><button id="barge-in">我开口了</button><button data-say="等一下">说“等一下”</button><button data-say="继续">说“继续”</button><button data-say="慢一点">说“慢一点”</button></div>
+        <form id="text-form"><label class="sr-only" for="text-input">输入示例发言</label><input id="text-input" maxlength="240" placeholder="例如：我想买两斤西红柿，多少钱一斤？"><button type="submit" aria-label="发送示例发言">发送</button></form>
+        <label class="voice-toggle"><input type="checkbox" id="demo-voice" checked>设备支持时播放系统语音</label>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <details class="transcript"><summary>查看本次对话 <span id="turn-count">0 次表达</span></summary><ol id="messages"></ol><p class="small">只保留在当前页面，刷新后清空。</p></details>
+    </section>
+  </main>
+  <footer>语桥·常伴 <span>每一次说清楚，都是一次小进步。</span></footer>
+</body>
+</html>

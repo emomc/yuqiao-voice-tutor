@@ -1,0 +1,55 @@
+语桥实时语音陪练 本地可联调版
+
+启动
+双击“启动本地预览.cmd”，然后在浏览器打开 http://127.0.0.1:4207 。
+也可以在本目录执行 npm start。需要 Node.js 22.6 或更新版本，无第三方运行依赖。
+
+两种模式
+1. 交互演示
+不启用麦克风，使用示例发言按钮或输入框模拟发言事件。
+支持系统语音时播放示例语音；没有可用声音时显示字幕，页面会明确提示。
+可验证开口打断、暂停、继续、重复、慢一点、停止后丢弃迟到事件及停顿等待。
+这不是已接通的实时AI语音服务，不能据此宣称真实语音识别或网络时延已验收。
+
+2. 实时通话
+把.env.example复制为.env.local，在本机填写OPENAI_API_KEY后重启服务。
+不要把密钥写进网页、聊天、截图或分享包。
+默认模型gpt-realtime-2.1，可在.env.local中设置REALTIME_MODEL。
+需要该模型的API权限、可用额度和能访问OpenAI的网络。
+点击“开始实时陪练”才申请麦克风。浏览器需要HTTPS或localhost安全上下文。
+本机页面将声音通过WebRTC传给语音服务；页面和本地服务不保存录音与对话文件。
+语音服务方的数据处理按其账户政策执行。
+
+控制行为
+用户开口：先在本机静音当前输出，再取消生成、清空未播放音频。
+等一下或暂停：停止推进，安静等候。暂停练习时仍聆听“继续”指令。
+继续：围绕当前题及未完成问题恢复，未播完部分不算用户已经听到。
+慢一点：取消当前回应，在模型轮次之间调整实际音频速度。
+再说一遍：只重复当前问题，不新增练习证据。
+结束：关闭麦克风轨道、数据通道和WebRTC连接。
+停顿：使用低急迫度语义VAD，客户端不因静默超时而自动追问或评分。
+
+与原平台的关系
+本地端复用第二步的250题结构化题库。正式通话每次只把选中题目与难度发给模型。
+原平台当前可见配置为语音识别及默认语音输入，尚未核验到原生持续通话和全双工打断接口。
+本次没有修改或发布原平台任务流，没有连接原平台档案写回。
+正式嵌入原平台前仍需平台提供可用的外链/嵌入入口或官方SDK接入方式，以及带鉴权的部署服务。
+本服务仅绑定127.0.0.1，拒绝跨来源和非本机Host请求，不适合作为公开部署直接使用。
+
+技术
+浏览器WebRTC音轨承载音频，DataChannel承载Realtime事件。
+Node.js仅在服务器保留API Key，并代理POST /v1/realtime/calls的SDP初始化。
+semantic_vad、eagerness=low、create_response=false、interrupt_response=true。
+客户端等待转写完成后识别控制命令，手动触发回应，从而抑制暂停后自动回复。
+不根据声音判断年龄、健康或情绪，不把停顿判作表达能力不足。
+
+验证
+在本目录执行 npm test。
+自动测试覆盖控制状态机与服务器边界；浏览器验收记录位于qa目录。
+真实麦克风、服务端鉴权、网络音频打断延迟必须在配置API后另做真人联调，未通过前不标为完成。
+
+官方参考
+https://developers.openai.com/api/docs/guides/realtime-conversations
+https://developers.openai.com/api/docs/guides/realtime-vad
+https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime
+https://developers.openai.com/api/reference/resources/realtime/client-events
